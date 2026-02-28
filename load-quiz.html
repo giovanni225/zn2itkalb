@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Load Quiz - Zn2it Klab</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,-apple-system,"Helvetica Neue",Arial;background:linear-gradient(135deg,#0f172a,#1a2332,#0d1525);color:#e0e0e0;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;padding:24px}
+
+    .wrap{max-width:1100px;margin:0 auto}
+    .header{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+    h1{font-size:24px;font-weight:600;flex:1;color:#3b82f6}
+    .back-btn{background:transparent;border:1px solid rgba(59,130,246,0.2);color:#3b82f6;padding:8px 12px;border-radius:8px;text-decoration:none}
+
+    .layout{display:flex;gap:20px}
+    .sidebar{width:220px;background:rgba(30,41,59,0.5);border:1px solid rgba(59,130,246,0.2);padding:16px;border-radius:12px}
+    .main{flex:1}
+
+    .subject-item{display:block;padding:10px 12px;border-radius:8px;color:#e0e0e0;margin-bottom:8px;text-decoration:none;border:1px solid transparent}
+    .subject-item.active{background:rgba(59,130,246,0.04);border-color:rgba(59,130,246,0.1)}
+    .subject-controls{display:flex;gap:8px;margin-top:12px}
+    input[type=text].subject-input{flex:1;padding:8px;border-radius:8px;border:1px solid rgba(59,130,246,0.15);background:rgba(59,130,246,0.05);color:#e0e0e0}
+    button.btn{padding:8px 12px;border-radius:8px;border:none;background:#3b82f6;color:#fff;cursor:pointer}
+
+    .section{margin-bottom:22px;background:transparent;padding:12px}
+    h2{font-size:16px;font-weight:600;color:#d1d5db;margin-bottom:12px}
+
+    .quiz-item{display:flex;align-items:center;justify-content:space-between;padding:12px;border-radius:10px;background:rgba(59,130,246,0.02);border:1px solid rgba(59,130,246,0.1);margin-bottom:10px}
+    .quiz-name{font-weight:600;color:#e0e0e0}
+    .quiz-date{font-size:12px;color:#a0aec0}
+    .load-btn{padding:8px 12px;border-radius:8px;border:none;background:#3b82f6;color:#fff;cursor:pointer}
+    .empty-msg{color:#a0aec0;padding:24px;text-align:center}
+
+    @media (max-width:800px){.layout{flex-direction:column}.sidebar{width:100%}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <h1>Load Quiz</h1>
+      <a href="index.html" class="back-btn">Back</a>
+    </div>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div style="font-size:13px;color:rgba(255,255,255,0.6);margin-bottom:8px">Subjects</div>
+        <div id="subjectsList"></div>
+
+        <div class="subject-controls">
+          <input id="newSubjectInput" class="subject-input" placeholder="New subject name" />
+          <button id="addSubjectBtn" class="btn">Add</button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <div id="content">
+          <div class="section">
+            <h2>Flashcards</h2>
+            <div id="flashcardList" class="quizzes"></div>
+          </div>
+
+          <div class="section">
+            <h2>Multiple Choice (MCQ)</h2>
+            <div id="mcqList" class="quizzes"></div>
+          </div>
+
+          <div class="section">
+            <h2>True or False</h2>
+            <div id="truefalseList" class="quizzes"></div>
+          </div>
+
+          <div class="section">
+            <h2>Fill in the Blanks</h2>
+            <div id="fillblankList" class="quizzes"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // Ensure migration from old `savedQuizzes` to `savedQuizzesBySubject`
+    function ensureSubjectsMigration() {
+      let bySubject = JSON.parse(localStorage.getItem('savedQuizzesBySubject') || 'null');
+      if (!bySubject) {
+        const old = JSON.parse(localStorage.getItem('savedQuizzes') || '[]');
+        if (old.length === 0) {
+          bySubject = {};
+        } else {
+          // migrate into a default subject
+          bySubject = { 'General': old };
+          localStorage.setItem('savedQuizzesBySubject', JSON.stringify(bySubject));
+          localStorage.removeItem('savedQuizzes');
+        }
+      }
+      return bySubject || {};
+    }
+
+    function getSubjects() {
+      return Object.keys(JSON.parse(localStorage.getItem('savedQuizzesBySubject') || '{}'));
+    }
+
+    function renderSubjects() {
+      const list = document.getElementById('subjectsList');
+      const subjects = getSubjects();
+      if (subjects.length === 0) {
+        list.innerHTML = '<div class="empty-msg">No subjects yet</div>';
+        return;
+      }
+
+      list.innerHTML = '';
+      subjects.forEach((s, i) => {
+        const a = document.createElement('a');
+        a.href = '#';
+        a.className = 'subject-item' + (i===0 ? ' active' : '');
+        a.textContent = s;
+        a.onclick = (e) => { e.preventDefault(); selectSubject(s); document.querySelectorAll('.subject-item').forEach(el=>el.classList.remove('active')); a.classList.add('active'); };
+        list.appendChild(a);
+      });
+    }
+
+    function selectSubject(subject) {
+      const bySubject = JSON.parse(localStorage.getItem('savedQuizzesBySubject') || '{}');
+      const quizzes = bySubject[subject] || [];
+
+      const flashcards = quizzes.filter(q => q.type === 'flashcard');
+      const mcqs = quizzes.filter(q => q.type === 'mcq');
+      const truefalse = quizzes.filter(q => q.type === 'truefalse');
+      const fillblanks = quizzes.filter(q => q.type === 'fillblank');
+
+      renderSection('flashcardList', flashcards, 'flashcard', subject);
+      renderSection('mcqList', mcqs, 'mcq', subject);
+      renderSection('truefalseList', truefalse, 'truefalse', subject);
+      renderSection('fillblankList', fillblanks, 'fillblank', subject);
+    }
+
+    function renderSection(elementId, quizzes, type, subject) {
+      const el = document.getElementById(elementId);
+      if (!quizzes || quizzes.length === 0) {
+        el.innerHTML = '<div class="empty-msg">No saved quizzes in this subject</div>';
+        return;
+      }
+
+      el.innerHTML = '';
+      quizzes.forEach(q => {
+        const div = document.createElement('div');
+        div.className = 'quiz-item';
+
+        const info = document.createElement('div');
+        info.style.flex = '1';
+        const name = document.createElement('div'); name.className = 'quiz-name'; name.textContent = q.name;
+        const date = document.createElement('div'); date.className = 'quiz-date'; date.textContent = new Date(q.createdAt).toLocaleString();
+        info.appendChild(name); info.appendChild(date);
+
+        const btn = document.createElement('button'); btn.className = 'load-btn'; btn.textContent = 'Load';
+        btn.onclick = () => loadQuiz(q.name, type, subject);
+
+        div.appendChild(info);
+        div.appendChild(btn);
+        el.appendChild(div);
+      });
+    }
+
+    function loadQuiz(name, type, subject) {
+      const bySubject = JSON.parse(localStorage.getItem('savedQuizzesBySubject') || '{}');
+      const quizzes = bySubject[subject] || [];
+      const quiz = quizzes.find(q => q.name === name);
+      if (!quiz) { alert('Quiz not found'); return; }
+
+      // store both subject and quiz name so load pages can find it
+      localStorage.setItem('quizToLoad', name);
+      localStorage.setItem('quizSubject', subject);
+
+      if (type === 'flashcard') {
+        window.location.href = 'Quiz-flashcards.html';
+      } else if (type === 'mcq') {
+        window.location.href = 'quiz.html';
+      } else if (type === 'truefalse' || type === 'fillblank') {
+        alert('This quiz type is not yet available');
+      }
+    }
+
+    // Subject creation UI
+    function addSubject(name) {
+      if (!name) return;
+      const bySubject = JSON.parse(localStorage.getItem('savedQuizzesBySubject') || '{}');
+      if (bySubject[name]) { alert('Subject already exists'); return; }
+      bySubject[name] = [];
+      localStorage.setItem('savedQuizzesBySubject', JSON.stringify(bySubject));
+      renderSubjects();
+      // select newly added subject
+      document.querySelectorAll('.subject-item').forEach(el=>el.classList.remove('active'));
+      const items = Array.from(document.querySelectorAll('.subject-item'));
+      const created = items.find(i => i.textContent === name);
+      if (created) { created.classList.add('active'); selectSubject(name); }
+    }
+
+    window.addEventListener('load', () => {
+      ensureSubjectsMigration();
+      renderSubjects();
+      // auto-select first subject
+      const subs = getSubjects();
+      if (subs.length > 0) selectSubject(subs[0]);
+
+      document.getElementById('addSubjectBtn').addEventListener('click', () => {
+        const v = document.getElementById('newSubjectInput').value.trim();
+        if (!v) return;
+        addSubject(v);
+        document.getElementById('newSubjectInput').value = '';
+      });
+    });
+  </script>
+</body>
+</html>

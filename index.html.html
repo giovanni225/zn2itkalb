@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <script type="module">
+    // Import the functions you need from the SDKs you need
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-analytics.js";
+    import { getFirestore } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
+
+    // Your web app's Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyB7Tj3_ZfH6HoDUBmUzsTcA7N6eM3gU6Zg",
+      authDomain: "zn2it-klab-backend.firebaseapp.com",
+      projectId: "zn2it-klab-backend",
+      storageBucket: "zn2it-klab-backend.firebasestorage.app",
+      messagingSenderId: "424863352536",
+      appId: "1:424863352536:web:e446d05baeab7e375db9ad",
+      measurementId: "G-W00PJGTKP5"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+    const db = getFirestore(app);
+
+    // Export for use in other scripts
+    window.firebaseApp = app;
+    window.firebaseDb = db;
+  </script>
+  <title>Zn2it Klab - Quiz Platform</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+    :root {
+      --bg-gradient: linear-gradient(135deg,#0f172a 0%,#1a2332 50%,#0d1525 100%);
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-light: #60a5fa;
+      --text-primary: #e0e0e0;
+      --text-secondary: #9ca3af;
+      --card-bg: rgba(30,41,59,0.5);
+      --card-border: rgba(59,130,246,0.2);
+      --card-bg-hover: rgba(30,41,59,0.7);
+      --success: #10b981;
+      --error: #ef4444;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{font-family:Inter,system-ui,Roboto,Segoe UI,Arial;background:var(--bg-gradient);color:var(--text-primary);padding:24px}
+    .header{display:flex;justify-content:space-between;align-items:center;margin-bottom:40px}
+    .logo{font-family:Poppins,system-ui;font-size:28px;font-weight:700;background:linear-gradient(135deg,var(--accent) 0%,#2563eb 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .auth-link{display:inline-flex;align-items:center;gap:8px}
+    .auth-btn{padding:8px 14px;border-radius:8px;border:none;background:var(--accent);color:#fff;font-weight:600}
+    .auth-btn:hover{background:var(--accent-hover)}
+    .container{max-width:980px;margin:0 auto;display:flex;align-items:center;justify-content:center}
+    .content{text-align:center}
+    .title{font-family:Poppins,system-ui;font-size:32px;font-weight:600;margin-bottom:12px;color:var(--accent)}
+    .subtitle{color:var(--text-secondary);margin-bottom:24px}
+    .options{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;max-width:800px;margin:0 auto}
+    .option-card{padding:32px 24px;border-radius:12px;background:var(--card-bg);border:1px solid var(--card-border);backdrop-filter:blur(10px);text-decoration:none;color:inherit;display:flex;flex-direction:column;align-items:center;transition:all 0.3s}
+    .option-card:hover{background:var(--card-bg-hover);border-color:rgba(59,130,246,0.4);transform:translateY(-3px)}
+    .option-icon{font-size:3rem;color:var(--accent);margin-bottom:20px;transition:all 0.3s}
+    .option-card:hover .option-icon{transform:scale(1.1);color:var(--accent-light)}
+    .option-title{font-family:Poppins,system-ui;font-size:1.6rem;font-weight:600;margin-bottom:12px;color:var(--text-primary)}
+    .option-description{font-size:0.95rem;color:var(--text-secondary);line-height:1.6;margin-bottom:25px}
+    .option-btn{padding:10px 24px;background:var(--accent);color:#fff;border:none;border-radius:8px;font-weight:600;cursor:pointer}
+    .option-btn:hover{background:var(--accent-hover)}
+    button:disabled, .option-btn.disabled{opacity:0.5;cursor:not-allowed;}
+    .footer{text-align:center;margin-top:40px;color:#6b7280}
+    .footer a{color:var(--accent);text-decoration:none}
+    .footer a:hover{color:var(--accent-light)}
+    .load-panel{margin-top:20px;text-align:left;max-width:500px;margin-left:auto;margin-right:auto}
+    .load-panel select{width:100%;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.02);color:var(--text-primary);margin-bottom:12px}
+    /* toast */
+    .toast-container{position:fixed;top:20px;right:20px;z-index:1000;}
+    .toast{background:#333;color:#fff;padding:12px 20px;border-radius:8px;margin-top:8px;opacity:0;transform:translateY(-10px);transition:opacity 0.3s,transform 0.3s;}
+    .toast.show{opacity:1;transform:translateY(0);}
+    .toast.success{background:var(--success);}
+    .toast.error{background:var(--error);}
+    /* modal */
+    .modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;z-index:1001;}
+    .modal-content{background:#1e293b;padding:24px;border-radius:12px;max-width:600px;width:90%;max-height:80%;overflow:auto;color:var(--text-primary);position:relative;}
+    .modal-content .close{position:absolute;top:12px;right:16px;cursor:pointer;font-size:24px;}
+    @media (max-width:768px){.title{font-size:24px}.options{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">Zn2it Klab</div>
+    <div>
+      <a href="login.html" class="auth-link" id="loginLinkHeader"><button class="auth-btn" id="loginBtnHeader">Login</button></a>
+      <a href="manage-quizzes.html" class="auth-link" id="manageLinkHeader" style="display:none;"><button class="auth-btn">Manage</button></a>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="content">
+      <h1 class="title">Quiz Hub</h1>
+      <p class="subtitle">Master knowledge with intelligent spaced repetition</p>
+ 
+      <div class="options">
+        <a id="createCard" href="create-quiz.html" class="option-card">
+          <div class="option-icon" title="Create a new quiz">＋</div>
+          <div class="option-title">Create Quiz</div>
+          <div class="option-description">(Admin only) Compose and save quizzes.</div>
+          <div style="margin-top:auto"><button class="option-btn">Start</button></div>
+        </a>
+ 
+        <div class="option-card" id="loadCard" style="cursor:pointer">
+          <div class="option-icon" title="Load an existing quiz">📚</div>
+          <div class="option-title">Load Quiz</div>
+          <div class="option-description">Choose subject, type, and quiz.</div>
+          <div style="margin-top:auto"><button class="option-btn" id="openLoad">Browse</button></div>
+        </div>
+
+        <div class="option-card" id="viewResultsCard" style="display:none;cursor:pointer">
+          <div class="option-icon" title="View your last quiz results">👁️</div>
+          <div class="option-title">View Last Quiz</div>
+          <div class="option-description" id="viewResultsDesc">See your most recent results.</div>
+          <div style="margin-top:auto"><button class="option-btn">View</button></div>
+        </div>
+      </div>
+
+      <div class="load-panel" id="loadPanel" style="display:none">
+        <div id="stepIndicator" style="margin-bottom:8px;font-weight:500;color:var(--accent)"></div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <select id="subjectSelect" style="flex:1"></select>
+          <select id="typeSelect" style="display:none"></select>
+          <select id="quizSelect" style="display:none"></select>
+          <button id="loadQuizBtn" class="option-btn" style="margin-left:8px" disabled>Load</button>
+        </div>
+
+        <div id="quizzesList" style="display:none;margin-top:10px;max-height:280px;overflow:auto"></div>
+
+<div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+      <div id="previewModal" class="modal" style="display:none">
+        <div class="modal-content">
+          <span class="close">&times;</span>
+          <h2>Preview Quiz</h2>
+          <pre id="previewContent" style="white-space:pre-wrap;"></pre>
+          <div style="margin-top:16px;text-align:right">
+            <button id="confirmLoadBtn" class="option-btn">Load</button>
+            <button id="cancelLoadBtn" class="option-btn" style="margin-left:8px;background:var(--error)">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+        <div class="footer">Made with ♥ by Giovanni</div>
+
+  <script>
+    // utility to get subjects/quizzes
+    function getBySubject(){
+      // ensure migration from legacy "savedQuizzes" key
+      let raw = localStorage.getItem('savedQuizzesBySubject');
+      if(raw === null){
+        // maybe old data exists
+        const old = JSON.parse(localStorage.getItem('savedQuizzes')||'[]');
+        if(old.length){
+          const migrated = { 'General': old };
+          localStorage.setItem('savedQuizzesBySubject', JSON.stringify(migrated));
+          localStorage.removeItem('savedQuizzes');
+          return migrated;
+        }
+        return {};
+      }
+      try { return JSON.parse(raw||'{}'); }
+      catch(e){ console.warn('corrupt savedQuizzesBySubject, resetting', e); return {}; }
+    }
+
+    // toast notifications
+    function showToast(message,type='success'){
+      const container = document.getElementById('toastContainer');
+      if(!container) return;
+      const t = document.createElement('div');
+      t.className = 'toast ' + type;
+      t.textContent = message;
+      container.appendChild(t);
+      window.getComputedStyle(t).opacity;
+      t.classList.add('show');
+      setTimeout(()=>{
+        t.classList.remove('show');
+        setTimeout(()=>container.removeChild(t),300);
+      },3000);
+    }
+
+    // step label
+    function updateStepLabel(txt){
+      const lbl = document.getElementById('stepIndicator');
+      if(lbl) lbl.textContent = txt || '';
+    }
+
+    // modal preview
+    function openPreview(subject, quiz){
+      const modal = document.getElementById('previewModal');
+      const contentEl = document.getElementById('previewContent');
+      contentEl.textContent = quiz.content || '';
+      modal.style.display = 'flex';
+      modal._data = {subject, quiz};
+    }
+    function closeModal(){
+      const modal = document.getElementById('previewModal');
+      modal.style.display = 'none';
+      modal._data = null;
+    }
+    function bindModalActions(){
+      const modal = document.getElementById('previewModal');
+      modal.querySelector('.close').onclick = closeModal;
+      document.getElementById('cancelLoadBtn').onclick = closeModal;
+      document.getElementById('confirmLoadBtn').onclick = function(){
+        const data = modal._data;
+        if(!data) return;
+        const {subject, quiz} = data;
+        localStorage.setItem('quizSubject', subject);
+        localStorage.setItem('quizToLoad', quiz.name);
+        const type = (quiz.type||'').toString().toLowerCase();
+        if(type==='flashcard') window.location.href='Quiz-flashcards.html';
+        else if(type==='mcq') window.location.href='quiz.html';
+        else showToast('Type not supported yet','error');
+      };
+      modal.addEventListener('click', function(e){ if(e.target===modal) closeModal(); });
+    }
+
+    function populateSubjects(){
+      const sel = document.getElementById('subjectSelect');
+      sel.innerHTML = '<option value="">Select subject...</option>';
+      const by = getBySubject();
+      Object.keys(by).forEach(s=>{
+        const opt=document.createElement('option'); opt.value=s; opt.textContent=s; sel.appendChild(opt);
+      });
+      updateStepLabel('Choose a subject');
+      document.getElementById('typeSelect').style.display='none';
+      document.getElementById('quizSelect').style.display='none';
+      document.getElementById('loadQuizBtn').disabled=true;
+    }
+
+    function populateTypes(subject){
+      const typeSel = document.getElementById('typeSelect');
+      typeSel.innerHTML='';
+      const raw = (getBySubject()[subject]||[]).map(q=> (q.type||'').toString().toLowerCase());
+      const types = Array.from(new Set(raw)).filter(t=>t);
+      types.forEach(t=>{ const opt=document.createElement('option'); opt.value=t; opt.textContent=t.charAt(0).toUpperCase()+t.slice(1); typeSel.appendChild(opt); });
+      typeSel.style.display = types.length? 'block' : 'none';
+      updateStepLabel(types.length? 'Choose a type' : 'No types available');
+      document.getElementById('quizSelect').style.display='none';
+      document.getElementById('loadQuizBtn').disabled=true;
+      // if only one type, auto-select and populate quizzes
+      if(types.length === 1){
+        typeSel.selectedIndex = 0;
+        setTimeout(()=>{ typeSel.dispatchEvent(new Event('change')); }, 10);
+      }
+    }
+
+    function populateQuizzes(subject,type){
+      const quizSel = document.getElementById('quizSelect');
+      quizSel.innerHTML='';
+      const quizzes = (getBySubject()[subject]||[]).filter(q => (q.type||'').toString().toLowerCase() === (type||'').toString().toLowerCase());
+      if(quizzes.length){
+        quizzes.forEach(q=>{
+          const opt=document.createElement('option'); opt.value=q.name; opt.textContent=q.name; quizSel.appendChild(opt);
+        });
+      } else {
+        const opt=document.createElement('option'); opt.disabled=true; opt.textContent='(no quizzes)'; quizSel.appendChild(opt);
+      }
+      // always show the select so user knows it's there
+      quizSel.style.display = 'block';
+      updateStepLabel(quizzes.length? 'Select a quiz' : 'No quizzes found');
+      const listWrap = document.getElementById('quizzesList');
+      listWrap.innerHTML='';
+      if(quizzes.length){
+        quizzes.forEach(q=>{
+          const b=document.createElement('button');
+          b.textContent = q.name + ' — ' + (q.type||'');
+          b.className = 'option-btn';
+          b.style.display='block'; b.style.width='100%'; b.style.margin='6px 0';
+          b.onclick = ()=> openPreview(subject,q);
+          listWrap.appendChild(b);
+        });
+      }
+      listWrap.style.display = quizzes.length? 'block' : 'none';
+      // enable Load button if only one quiz (for dropdown method)
+      const loadBtn = document.getElementById('loadQuizBtn');
+      if(quizzes.length === 1){
+        quizSel.selectedIndex = 0;
+        loadBtn.disabled = false;
+      } else {
+        loadBtn.disabled = true;
+      }
+    }
+
+    function makeClickable(id){
+      const el = document.getElementById(id);
+      if(!el) return;
+      el.setAttribute('role','button');
+      el.setAttribute('tabindex','0');
+      el.addEventListener('keypress', e=>{ if(e.key==='Enter' || e.key===' ') el.click(); });
+    }
+
+    document.getElementById('openLoad').addEventListener('click', ()=>{
+      populateSubjects();
+      document.getElementById('loadPanel').style.display='block';
+      // if there's exactly one real subject, select it automatically for convenience
+      const sel = document.getElementById('subjectSelect');
+      if(sel.options.length === 2){ // placeholder + one subject
+        sel.selectedIndex = 1;
+        sel.dispatchEvent(new Event('change'));
+      }
+    });
+
+    document.getElementById('subjectSelect').addEventListener('change', function(){
+      const subj = this.value;
+      const typeSel = document.getElementById('typeSelect');
+      const quizSel = document.getElementById('quizSelect');
+      const listWrap = document.getElementById('quizzesList');
+      if(!subj){
+        typeSel.style.display='none';
+        quizSel.style.display='none';
+        document.getElementById('loadQuizBtn').disabled=true;
+        if(listWrap) listWrap.style.display='none';
+        return;
+      }
+      populateTypes(subj);
+    });
+
+    document.getElementById('typeSelect').addEventListener('change', function(){
+      let subjSel = document.getElementById('subjectSelect');
+      let subj = subjSel.value;
+      const type = this.value;
+      // if the user picked a type before choosing a subject, try to recover
+      if(!subj){
+        if(subjSel.options.length > 1){
+          subj = subjSel.options[1].value;
+          subjSel.value = subj;
+          subjSel.dispatchEvent(new Event('change')); // will populate types again but that's fine
+        } else {
+          showToast('Please select a subject first','error');
+          return;
+        }
+      }
+      if(subj && type){ populateQuizzes(subj,type); }
+    });
+
+    document.getElementById('quizSelect').addEventListener('change', function(){
+      const loadBtn = document.getElementById('loadQuizBtn');
+      loadBtn.disabled = !this.value;
+      if(this.value) updateStepLabel('Ready to load');
+      else updateStepLabel('Select a quiz');
+    });
+
+
+
+
+
+    document.getElementById('loadQuizBtn').addEventListener('click', ()=>{
+      const subj = document.getElementById('subjectSelect').value;
+      const quizName = document.getElementById('quizSelect').value;
+      const type = document.getElementById('typeSelect').value;
+      if(!subj || !type || !quizName){
+        showToast('Please select subject, type and quiz','error');
+        return;
+      }
+      const qb = (getBySubject()[subj]||[]).find(q=>q.name===quizName);
+      if(qb){ openPreview(subj,qb); }
+      else showToast('Selected quiz not found','error');
+    });
+
+    window.addEventListener('load', function(){
+      localStorage.removeItem('quizResults');
+      localStorage.removeItem('retryQuestions');
+      localStorage.removeItem('mcqData');
+      localStorage.removeItem('learntQuestions');
+      localStorage.removeItem('notLearntQuestions');
+
+      const isAdmin = localStorage.getItem('isAdmin');
+      const loginBtn = document.getElementById('loginBtnHeader');
+      const manageLink = document.getElementById('manageLinkHeader');
+      const createCard = document.getElementById('createCard');
+      if(isAdmin === '1'){
+        loginBtn.textContent = 'Logout';
+        loginBtn.onclick = function(e){ e.preventDefault(); localStorage.removeItem('isAdmin'); localStorage.removeItem('loggedInUser'); window.location.reload(); };
+        manageLink.style.display = 'inline-block';
+        if(createCard) createCard.style.display = 'block';
+      } else {
+        loginBtn.textContent = 'Login';
+        loginBtn.onclick = function(){};
+        manageLink.style.display = 'none';
+        if(createCard) createCard.style.display = 'none';
+      }
+      populateSubjects();
+      bindModalActions();
+      makeClickable('loadCard');
+      makeClickable('viewResultsCard');
+      // clicking anywhere on loadCard should also open the panel
+      const loadCardElem = document.getElementById('loadCard');
+      if(loadCardElem) loadCardElem.addEventListener('click', ()=> document.getElementById('openLoad').click());
+      // add debug button for admin to inspect stored data
+      if(localStorage.getItem('isAdmin')==='1'){
+        const dbg = document.createElement('button');
+        dbg.textContent='Show storage'; dbg.className='option-btn';
+        dbg.style.marginTop='12px';
+        dbg.onclick = ()=> alert(JSON.stringify(getBySubject(),null,2));
+        document.querySelector('.load-panel').appendChild(dbg);
+      }
+      updateStepLabel('');
+    });
+  </script>
+</body>
+</html>

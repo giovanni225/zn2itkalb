@@ -1,0 +1,103 @@
+[debug] [2026-02-27T01:10:22.116Z] ----------------------------------------------------------------------
+[debug] [2026-02-27T01:10:22.120Z] Command:       G:\Program Files\node-v24.14.0-win-x64\node-v24.14.0-win-x64\node.exe G:\Program Files\node-v24.14.0-win-x64\node-v24.14.0-win-x64\node_modules\firebase-tools\lib\bin\firebase.js serve
+[debug] [2026-02-27T01:10:22.121Z] CLI Version:   15.8.0
+[debug] [2026-02-27T01:10:22.121Z] Platform:      win32
+[debug] [2026-02-27T01:10:22.121Z] Node Version:  v24.14.0
+[debug] [2026-02-27T01:10:22.121Z] Time:          Fri Feb 27 2026 03:10:22 GMT+0200 (Eastern European Standard Time)
+[debug] [2026-02-27T01:10:22.121Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-02-27T01:10:23.896Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-02-27T01:10:23.896Z] > authorizing via signed-in user (giovanni.c.o225@gmail.com)
+[debug] [2026-02-27T01:10:23.897Z] [iam] checking project zn2it-kalb for permissions ["firebase.projects.get"]
+[debug] [2026-02-27T01:10:23.898Z] Checked if tokens are valid: true, expires at: 1772157215930
+[debug] [2026-02-27T01:10:23.898Z] Checked if tokens are valid: true, expires at: 1772157215930
+[debug] [2026-02-27T01:10:23.900Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/zn2it-kalb:testIamPermissions [none]
+[debug] [2026-02-27T01:10:23.900Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/zn2it-kalb:testIamPermissions  x-goog-user-project=zn2it-kalb
+[debug] [2026-02-27T01:10:23.901Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/zn2it-kalb:testIamPermissions {"permissions":["firebase.projects.get"]}
+[debug] [2026-02-27T01:10:25.068Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/zn2it-kalb:testIamPermissions 200
+[debug] [2026-02-27T01:10:25.068Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/zn2it-kalb:testIamPermissions {"permissions":["firebase.projects.get"]}
+[debug] [2026-02-27T01:10:25.070Z] Checked if tokens are valid: true, expires at: 1772157215930
+[debug] [2026-02-27T01:10:25.070Z] Checked if tokens are valid: true, expires at: 1772157215930
+[debug] [2026-02-27T01:10:25.070Z] >>> [apiv2][query] GET https://serviceusage.googleapis.com/v1/projects/zn2it-kalb/services/cloudresourcemanager.googleapis.com [none]
+[debug] [2026-02-27T01:10:25.071Z] >>> [apiv2][(partial)header] GET https://serviceusage.googleapis.com/v1/projects/zn2it-kalb/services/cloudresourcemanager.googleapis.com  x-goog-user-project=zn2it-kalb
+[debug] [2026-02-27T01:10:26.206Z] <<< [apiv2][status] GET https://serviceusage.googleapis.com/v1/projects/zn2it-kalb/services/cloudresourcemanager.googleapis.com 200
+[debug] [2026-02-27T01:10:26.206Z] <<< [apiv2][body] GET https://serviceusage.googleapis.com/v1/projects/zn2it-kalb/services/cloudresourcemanager.googleapis.com [omitted]
+[debug] [2026-02-27T01:10:26.223Z] Checked if tokens are valid: true, expires at: 1772157215930
+[debug] [2026-02-27T01:10:26.223Z] Checked if tokens are valid: true, expires at: 1772157215930
+[debug] [2026-02-27T01:10:26.223Z] >>> [apiv2][query] GET https://cloudresourcemanager.googleapis.com/v1/projects/zn2it-kalb [none]
+[debug] [2026-02-27T01:10:26.461Z] <<< [apiv2][status] GET https://cloudresourcemanager.googleapis.com/v1/projects/zn2it-kalb 200
+[debug] [2026-02-27T01:10:26.461Z] <<< [apiv2][body] GET https://cloudresourcemanager.googleapis.com/v1/projects/zn2it-kalb {"projectNumber":"516724409859","projectId":"zn2it-kalb","lifecycleState":"ACTIVE","name":"zn2it kalb","labels":{"firebase":"enabled","firebase-core":"disabled"},"createTime":"2026-02-26T18:51:43.452468Z"}
+[info] 
+[info] === Serving from 'C:\Users\ana\Desktop\GIO\Websites\Zn2it kalb\Phase 5 (FINAL)\public'...
+[info] 
+[debug] [2026-02-27T01:10:26.468Z] Checked if tokens are valid: true, expires at: 1772157215930
+[debug] [2026-02-27T01:10:26.468Z] Checked if tokens are valid: true, expires at: 1772157215930
+[debug] [2026-02-27T01:10:26.469Z] >>> [apiv2][query] GET https://firebasehosting.googleapis.com/v1beta1/projects/zn2it-kalb/sites 
+[debug] [2026-02-27T01:10:28.332Z] <<< [apiv2][status] GET https://firebasehosting.googleapis.com/v1beta1/projects/zn2it-kalb/sites 200
+[debug] [2026-02-27T01:10:28.332Z] <<< [apiv2][body] GET https://firebasehosting.googleapis.com/v1beta1/projects/zn2it-kalb/sites {"sites":[{"name":"projects/zn2it-kalb/sites/zn2it-kalb","defaultUrl":"https://zn2it-kalb.web.app","appId":"1:516724409859:web:3db50ce2cfb16c1e9c3036","type":"DEFAULT_SITE"}]}
+[debug] [2026-02-27T01:10:28.333Z] Checked if tokens are valid: true, expires at: 1772157215930
+[debug] [2026-02-27T01:10:28.333Z] Checked if tokens are valid: true, expires at: 1772157215930
+[debug] [2026-02-27T01:10:28.333Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/zn2it-kalb/webApps/1:516724409859:web:3db50ce2cfb16c1e9c3036/config [none]
+[debug] [2026-02-27T01:10:29.045Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/zn2it-kalb/webApps/1:516724409859:web:3db50ce2cfb16c1e9c3036/config 200
+[debug] [2026-02-27T01:10:29.045Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/zn2it-kalb/webApps/1:516724409859:web:3db50ce2cfb16c1e9c3036/config {"projectId":"zn2it-kalb","appId":"1:516724409859:web:3db50ce2cfb16c1e9c3036","databaseURL":"https://zn2it-kalb-default-rtdb.firebaseio.com","storageBucket":"zn2it-kalb.firebasestorage.app","apiKey":"AIzaSyCXuILshsjOk6wvCv4_QU6bGOkKG8lvSMc","authDomain":"zn2it-kalb.firebaseapp.com","messagingSenderId":"516724409859","projectNumber":"516724409859","version":"2"}
+[debug] [2026-02-27T01:10:29.102Z] Checked if tokens are valid: true, expires at: 1772157215930
+[debug] [2026-02-27T01:10:29.103Z] Checked if tokens are valid: true, expires at: 1772157215930
+[debug] [2026-02-27T01:10:29.103Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/zn2it-kalb [none]
+[debug] [2026-02-27T01:10:29.731Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/zn2it-kalb 200
+[debug] [2026-02-27T01:10:29.731Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/zn2it-kalb {"projectId":"zn2it-kalb","projectNumber":"516724409859","displayName":"zn2it kalb","name":"projects/zn2it-kalb","resources":{"hostingSite":"zn2it-kalb","realtimeDatabaseInstance":"zn2it-kalb-default-rtdb"},"state":"ACTIVE","etag":"1_7904f223-96a9-4402-a33c-ccd8d2247ccb"}
+[debug] [2026-02-27T01:10:29.732Z] Specified "public" directory "public" does not exist; Deploy to Hosting site "zn2it-kalb" may fail or be empty.
+[info] i  hosting[zn2it-kalb]: Serving hosting files from: public {"metadata":{"emulator":{"name":"hosting"},"message":"Serving hosting files from: \u001b[1mpublic\u001b[22m"}}
+[info] +  hosting[zn2it-kalb]: Local server: http://localhost:5000 {"metadata":{"emulator":{"name":"hosting"},"message":"Local server: \u001b[4m\u001b[1mhttp://localhost:5000\u001b[22m\u001b[24m"}}
+[info] i  hosting: ::1 - - [27/Feb/2026:01:11:06 +0000] "GET / HTTP/1.1" 404 139 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36" {"metadata":{"emulator":{"name":"hosting"},"message":"::1 - - [27/Feb/2026:01:11:06 +0000] \"GET / HTTP/1.1\" 404 139 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36\""}}
+[info] i  hosting: ::1 - - [27/Feb/2026:01:11:09 +0000] "GET / HTTP/1.1" 404 139 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36" {"metadata":{"emulator":{"name":"hosting"},"message":"::1 - - [27/Feb/2026:01:11:09 +0000] \"GET / HTTP/1.1\" 404 139 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36\""}}
+[info] i  hosting: ::1 - - [27/Feb/2026:01:11:13 +0000] "GET / HTTP/1.1" 404 139 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36" {"metadata":{"emulator":{"name":"hosting"},"message":"::1 - - [27/Feb/2026:01:11:13 +0000] \"GET / HTTP/1.1\" 404 139 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36\""}}
+[info] i  hosting: ::1 - - [27/Feb/2026:01:13:02 +0000] "GET / HTTP/1.1" 404 139 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36" {"metadata":{"emulator":{"name":"hosting"},"message":"::1 - - [27/Feb/2026:01:13:02 +0000] \"GET / HTTP/1.1\" 404 139 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36\""}}
+[info] i  hosting: ::1 - - [27/Feb/2026:01:13:49 +0000] "GET / HTTP/1.1" 404 139 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36" {"metadata":{"emulator":{"name":"hosting"},"message":"::1 - - [27/Feb/2026:01:13:49 +0000] \"GET / HTTP/1.1\" 404 139 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36\""}}
+[info] i  hosting: ::1 - - [27/Feb/2026:01:13:51 +0000] "GET / HTTP/1.1" 404 139 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36" {"metadata":{"emulator":{"name":"hosting"},"message":"::1 - - [27/Feb/2026:01:13:51 +0000] \"GET / HTTP/1.1\" 404 139 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36\""}}
+[debug] [2026-02-27T01:15:11.783Z] ----------------------------------------------------------------------
+[debug] [2026-02-27T01:15:11.788Z] Command:       G:\Program Files\node-v24.14.0-win-x64\node-v24.14.0-win-x64\node.exe G:\Program Files\node-v24.14.0-win-x64\node-v24.14.0-win-x64\node_modules\firebase-tools\lib\bin\firebase.js serve
+[debug] [2026-02-27T01:15:11.788Z] CLI Version:   15.8.0
+[debug] [2026-02-27T01:15:11.789Z] Platform:      win32
+[debug] [2026-02-27T01:15:11.789Z] Node Version:  v24.14.0
+[debug] [2026-02-27T01:15:11.789Z] Time:          Fri Feb 27 2026 03:15:11 GMT+0200 (Eastern European Standard Time)
+[debug] [2026-02-27T01:15:11.789Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-02-27T01:15:13.543Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-02-27T01:15:13.543Z] > authorizing via signed-in user (giovanni.c.o225@gmail.com)
+[debug] [2026-02-27T01:15:13.543Z] [iam] checking project zn2it-kalb for permissions ["firebase.projects.get"]
+[debug] [2026-02-27T01:15:13.544Z] Checked if tokens are valid: true, expires at: 1772157215930
+[debug] [2026-02-27T01:15:13.545Z] Checked if tokens are valid: true, expires at: 1772157215930
+[debug] [2026-02-27T01:15:13.546Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/zn2it-kalb:testIamPermissions [none]
+[debug] [2026-02-27T01:15:13.546Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/zn2it-kalb:testIamPermissions  x-goog-user-project=zn2it-kalb
+[debug] [2026-02-27T01:15:13.546Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/zn2it-kalb:testIamPermissions {"permissions":["firebase.projects.get"]}
+[debug] [2026-02-27T01:15:14.430Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/zn2it-kalb:testIamPermissions 200
+[debug] [2026-02-27T01:15:14.430Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/zn2it-kalb:testIamPermissions {"permissions":["firebase.projects.get"]}
+[debug] [2026-02-27T01:15:14.432Z] Checked if tokens are valid: true, expires at: 1772157215930
+[debug] [2026-02-27T01:15:14.432Z] Checked if tokens are valid: true, expires at: 1772157215930
+[debug] [2026-02-27T01:15:14.432Z] >>> [apiv2][query] GET https://cloudresourcemanager.googleapis.com/v1/projects/zn2it-kalb [none]
+[debug] [2026-02-27T01:15:14.680Z] <<< [apiv2][status] GET https://cloudresourcemanager.googleapis.com/v1/projects/zn2it-kalb 200
+[debug] [2026-02-27T01:15:14.680Z] <<< [apiv2][body] GET https://cloudresourcemanager.googleapis.com/v1/projects/zn2it-kalb {"projectNumber":"516724409859","projectId":"zn2it-kalb","lifecycleState":"ACTIVE","name":"zn2it kalb","labels":{"firebase":"enabled","firebase-core":"disabled"},"createTime":"2026-02-26T18:51:43.452468Z"}
+[info] 
+[info] === Serving from 'C:\Users\ana\Desktop\GIO\Websites\Zn2it kalb\Phase 5 (FINAL)\public'...
+[info] 
+[debug] [2026-02-27T01:15:14.686Z] Checked if tokens are valid: true, expires at: 1772157215930
+[debug] [2026-02-27T01:15:14.686Z] Checked if tokens are valid: true, expires at: 1772157215930
+[debug] [2026-02-27T01:15:14.686Z] >>> [apiv2][query] GET https://firebasehosting.googleapis.com/v1beta1/projects/zn2it-kalb/sites 
+[debug] [2026-02-27T01:15:15.879Z] <<< [apiv2][status] GET https://firebasehosting.googleapis.com/v1beta1/projects/zn2it-kalb/sites 200
+[debug] [2026-02-27T01:15:15.880Z] <<< [apiv2][body] GET https://firebasehosting.googleapis.com/v1beta1/projects/zn2it-kalb/sites {"sites":[{"name":"projects/zn2it-kalb/sites/zn2it-kalb","defaultUrl":"https://zn2it-kalb.web.app","appId":"1:516724409859:web:3db50ce2cfb16c1e9c3036","type":"DEFAULT_SITE"}]}
+[debug] [2026-02-27T01:15:15.880Z] Checked if tokens are valid: true, expires at: 1772157215930
+[debug] [2026-02-27T01:15:15.880Z] Checked if tokens are valid: true, expires at: 1772157215930
+[debug] [2026-02-27T01:15:15.880Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/zn2it-kalb/webApps/1:516724409859:web:3db50ce2cfb16c1e9c3036/config [none]
+[debug] [2026-02-27T01:15:16.684Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/zn2it-kalb/webApps/1:516724409859:web:3db50ce2cfb16c1e9c3036/config 200
+[debug] [2026-02-27T01:15:16.684Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/zn2it-kalb/webApps/1:516724409859:web:3db50ce2cfb16c1e9c3036/config {"projectId":"zn2it-kalb","appId":"1:516724409859:web:3db50ce2cfb16c1e9c3036","databaseURL":"https://zn2it-kalb-default-rtdb.firebaseio.com","storageBucket":"zn2it-kalb.firebasestorage.app","apiKey":"AIzaSyCXuILshsjOk6wvCv4_QU6bGOkKG8lvSMc","authDomain":"zn2it-kalb.firebaseapp.com","messagingSenderId":"516724409859","projectNumber":"516724409859","version":"2"}
+[debug] [2026-02-27T01:15:16.702Z] Checked if tokens are valid: true, expires at: 1772157215930
+[debug] [2026-02-27T01:15:16.702Z] Checked if tokens are valid: true, expires at: 1772157215930
+[debug] [2026-02-27T01:15:16.703Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/zn2it-kalb [none]
+[debug] [2026-02-27T01:15:16.992Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/zn2it-kalb 200
+[debug] [2026-02-27T01:15:16.992Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/zn2it-kalb {"projectId":"zn2it-kalb","projectNumber":"516724409859","displayName":"zn2it kalb","name":"projects/zn2it-kalb","resources":{"hostingSite":"zn2it-kalb","realtimeDatabaseInstance":"zn2it-kalb-default-rtdb"},"state":"ACTIVE","etag":"1_7904f223-96a9-4402-a33c-ccd8d2247ccb"}
+[debug] [2026-02-27T01:15:16.993Z] Specified "public" directory "public" does not exist; Deploy to Hosting site "zn2it-kalb" may fail or be empty.
+[info] i  hosting[zn2it-kalb]: Serving hosting files from: public {"metadata":{"emulator":{"name":"hosting"},"message":"Serving hosting files from: \u001b[1mpublic\u001b[22m"}}
+[info] +  hosting[zn2it-kalb]: Local server: http://localhost:5000 {"metadata":{"emulator":{"name":"hosting"},"message":"Local server: \u001b[4m\u001b[1mhttp://localhost:5000\u001b[22m\u001b[24m"}}
+[info] i  hosting: ::1 - - [27/Feb/2026:01:16:10 +0000] "GET / HTTP/1.1" 404 139 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36" {"metadata":{"emulator":{"name":"hosting"},"message":"::1 - - [27/Feb/2026:01:16:10 +0000] \"GET / HTTP/1.1\" 404 139 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36\""}}
+[info] i  hosting: ::1 - - [27/Feb/2026:01:16:50 +0000] "GET / HTTP/1.1" 404 139 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36" {"metadata":{"emulator":{"name":"hosting"},"message":"::1 - - [27/Feb/2026:01:16:50 +0000] \"GET / HTTP/1.1\" 404 139 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36\""}}
+[info] i  hosting: ::1 - - [27/Feb/2026:17:47:28 +0000] "GET / HTTP/1.1" 404 139 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36" {"metadata":{"emulator":{"name":"hosting"},"message":"::1 - - [27/Feb/2026:17:47:28 +0000] \"GET / HTTP/1.1\" 404 139 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36\""}}

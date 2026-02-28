@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin Login</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,-apple-system,"Helvetica Neue",Arial;background:linear-gradient(135deg,#0f172a 0%,#1a2332 50%,#0d1525 100%);color:#e0e0e0;display:flex;align-items:center;justify-content:center;padding:24px}
+    .card{background:rgba(30,41,59,0.5);border-radius:12px;max-width:420px;width:100%;padding:36px;border:1px solid rgba(59,130,246,0.2);backdrop-filter:blur(10px)}
+    h1{font-size:20px;margin-bottom:6px;color:#3b82f6;font-weight:600}
+    .note{font-size:13px;color:#a0aec0;margin-bottom:10px}
+    label{display:block;margin-top:12px;margin-bottom:6px;color:#a0aec0;font-weight:500}
+    input{width:100%;padding:10px 12px;border-radius:8px;border:1px solid rgba(59,130,246,0.2);background:rgba(59,130,246,0.04);color:#e0e0e0}
+    input:focus{outline:none;border-color:rgba(59,130,246,0.4);background:rgba(59,130,246,0.06)}
+    .controls{display:flex;gap:8px;margin-top:14px}
+    .btn{flex:1;padding:10px 12px;border-radius:8px;border:none;background:#3b82f6;color:#fff;font-weight:600;cursor:pointer}
+    .btn:hover{background:#2563eb}
+    .msg{color:#ff6b6b;margin-top:12px;min-height:20px}
+    .pw-toggle{background:transparent;border:1px solid rgba(255,255,255,0.1);color:#e0e0e0;padding:8px 10px;border-radius:8px;cursor:pointer}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Admin Login</h1>
+    <p class="note">Sign in to manage saved quizzes. Username: <strong>Gi0</strong></p>
+    <label for="u">Username</label>
+    <input id="u" autocomplete="username" aria-label="username" />
+    <label for="p">Password</label>
+    <div style="display:flex;gap:8px;align-items:center">
+      <input id="p" type="password" autocomplete="current-password" aria-label="password" />
+      <button id="togglePw" class="pw-toggle" aria-label="toggle password">Show</button>
+    </div>
+    <div class="controls">
+      <button class="btn" id="loginBtn">Sign In</button>
+      <a href="index.html" style="align-self:center;text-decoration:none;color:rgba(255,255,255,0.7)">Back</a>
+    </div>
+    <p id="msg" class="msg" aria-live="polite"></p>
+  </div>
+
+  <script>
+    // Credentials (client-side simple admin for local use)
+    const ADMIN_USER = 'Gi0';
+    const ADMIN_PASS = 'S7r0ng!Gio2026#'; // Update if you want a different pass
+
+    // If already logged in, go straight to manage
+    if(localStorage.getItem('loggedInUser') === ADMIN_USER) {
+      window.location.href = 'manage-quizzes.html';
+    }
+
+    const uEl = document.getElementById('u');
+    const pEl = document.getElementById('p');
+    const msgEl = document.getElementById('msg');
+    const togglePw = document.getElementById('togglePw');
+
+    function attemptLogin(){
+      const u = uEl.value.trim();
+      const p = pEl.value.trim();
+      if(u === ADMIN_USER && p === ADMIN_PASS){
+        localStorage.setItem('loggedInUser', ADMIN_USER);
+        localStorage.setItem('isAdmin', '1');
+        msgEl.textContent = 'Signed in — redirecting...';
+        setTimeout(()=> window.location.href = 'manage-quizzes.html', 400);
+        return;
+      }
+      msgEl.textContent = 'Invalid credentials.';
+      setTimeout(()=>{ if(msgEl.textContent === 'Invalid credentials.') msgEl.textContent = '' }, 3000);
+    }
+
+    // Enter key submits
+    [uEl, pEl].forEach(el=>el.addEventListener('keydown', (e)=>{ if(e.key === 'Enter'){ e.preventDefault(); attemptLogin(); }}));
+
+    document.getElementById('loginBtn').addEventListener('click', attemptLogin);
+
+    togglePw.addEventListener('click', ()=>{
+      if(pEl.type === 'password'){ pEl.type = 'text'; togglePw.textContent = 'Hide'; }
+      else { pEl.type = 'password'; togglePw.textContent = 'Show'; }
+    });
+  </script>
+</body>
+</html>

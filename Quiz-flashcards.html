@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zn2it Klab QUIZES - Flashcards</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body { 
+      font-family: 'Inter', sans-serif; 
+      background: linear-gradient(135deg, #0f172a 0%, #1a2332 50%, #0d1525 100%);
+      color: #e0e0e0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 550px;
+      background: rgba(30, 41, 59, 0.5);
+      padding: 36px 40px;
+      border-radius: 12px;
+      position: relative;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+    }
+
+    h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: #e0e0e0;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: rgba(59, 130, 246, 0.1);
+      border-radius: 3px;
+      margin-bottom: 25px;
+      overflow: hidden;
+    }
+
+    .progress {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #3b82f6 0%, #2563eb 100%);
+      transition: width 0.5s ease-in-out;
+      border-radius: 3px;
+    }
+
+    .flashcard-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 35px 0;
+      perspective: 1000px;
+    }
+
+    .flashcard {
+      width: 320px;
+      height: 220px;
+      background: rgba(59, 130, 246, 0.06);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      border-radius: 12px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      cursor: pointer;
+    }
+
+    .flashcard:hover {
+      border-color: rgba(59, 130, 246, 0.3);
+    }
+
+    .flashcard div {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 500;
+      text-align: center;
+      padding: 20px;
+      border-radius: 14px;
+      line-height: 1.6;
+    }
+
+    .flashcard-front {
+      background: rgba(59, 130, 246, 0.08);
+      color: #e0e0e0;
+      border: 1.5px solid rgba(59, 130, 246, 0.2);
+    }
+
+    .flashcard-back {
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      color: #0f172a;
+      transform: rotateY(180deg);
+      font-weight: 600;
+      border: none;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 35px;
+    }
+
+    .btn {
+      padding: 14px 20px;
+      border: none;
+      cursor: pointer;
+      border-radius: 10px;
+      flex: 1;
+      outline: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .learnt {
+      background: #4CAF50;
+      color: white;
+    }
+
+    .learnt:hover {
+      background: #45a049;
+    }
+
+    .not-learnt {
+      background: #ef4444;
+      color: white;
+    }
+
+    .not-learnt:hover {
+      background: #dc2626;
+    }
+  </style>
+  <style>
+    :root{--accent:#3b82f6;--accent-2:#2563eb;--accent-rgba:rgba(59,130,246,0.12)}
+    .progress{background:linear-gradient(90deg,var(--accent) 0%,var(--accent-2) 100%) !important}
+    .flashcard{border-color:rgba(59,130,246,0.12) !important}
+    .btn.learnt{box-shadow:0 10px 25px rgba(76,175,80,0.15) !important}
+    .btn.not-learnt{box-shadow:0 10px 25px rgba(255,107,107,0.15) !important}
+    .btn{background:linear-gradient(135deg,var(--accent) 0%,var(--accent-2) 100%) !important;color:#0f172a !important}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="progress-bar"><div class="progress" id="progress"></div></div>
+    <h2 id="questionCount">Question 1 of X</h2>
+    <div class="flashcard-container">
+      <div class="flashcard" id="flashcard">
+        <div class="flashcard-front" id="questionText">Loading...</div>
+        <div class="flashcard-back" id="answerText">Answer</div>
+      </div>
+    </div>
+    <div class="buttons">
+      <button class="btn learnt" onclick="markAsLearnt(true)">Learnt</button>
+      <button class="btn not-learnt" onclick="markAsLearnt(false)">Not Learnt</button>
+    </div>
+  </div>
+  
+  <script>
+    let questions = [];
+    let onlyDue = false; // filter toggle
+    let currentQuestionIndex = 0;
+    let learntQuestions = JSON.parse(localStorage.getItem("learntQuestions")) || [];
+    let notLearntQuestions = JSON.parse(localStorage.getItem("notLearntQuestions")) || [];
+    let flipped = false;
+    let loadedSavedQuizName = localStorage.getItem('quizToLoad') || null;
+    let loadedSavedQuizSubject = localStorage.getItem('quizSubject') || null;
+
+    function loadQuestions() {
+      let storedQuestions = localStorage.getItem("quizQuestions");
+      // If a saved quiz was selected (from load flow), prefer that
+      console.log('loadQuestions, saved name', loadedSavedQuizName, 'subject', loadedSavedQuizSubject);
+      if(loadedSavedQuizName && loadedSavedQuizSubject){
+        const bySubject = JSON.parse(localStorage.getItem('savedQuizzesBySubject')||'{}');
+        console.log('subjects data', bySubject);
+        const q = (bySubject[loadedSavedQuizSubject]||[]).find(s=>s.name===loadedSavedQuizName);
+        console.log('found q', q);
+        if(q){
+          const t = (q.type||'').toString().trim().toLowerCase();
+          if(t === 'flashcard' || t === 'flashcards') {
+            storedQuestions = q.content;
+            if(!storedQuestions || storedQuestions.trim().length===0){
+              alert('Loaded quiz has empty content');
+            }
+          }
+          q.meta = q.meta || {levels:[],next:[]};
+          localStorage.removeItem('quizToLoad'); // consume name
+          localStorage.removeItem('quizSubject'); // consume subject
+        }
+      }
+      if (storedQuestions) {
+        questions = storedQuestions.split("\n").map(q => {
+          let parts = q.split(",");
+          return { 
+            question: parts[0]?.trim() || "(No question provided)", 
+            answer: parts[1]?.trim() || "(No answer provided)" 
+          };
+        }).filter(q => q.question && q.answer);
+      }
+      if (questions.length === 0) {
+        alert("No questions available. Please input questions first.");
+        return;
+      }
+      updateFlashcard();
+    }
+
+    // Active-recall: update card mastery level stored in savedQuizzes if present
+    function updateCardMastery(isLearnt){
+      if(!loadedSavedQuizName || !loadedSavedQuizSubject) return; // only persist when a saved quiz was loaded
+      const bySubject = JSON.parse(localStorage.getItem('savedQuizzesBySubject')||'{}');
+      const arr = bySubject[loadedSavedQuizSubject] || [];
+      const idx = arr.findIndex(s=>s.name===loadedSavedQuizName);
+      if(idx===-1) return;
+      const meta = arr[idx].meta = arr[idx].meta || {levels:[],next:[]};
+      const lineIdx = currentQuestionIndex;
+      meta.levels[lineIdx] = meta.levels[lineIdx] || 0;
+      if(isLearnt) meta.levels[lineIdx] = Math.min(10, meta.levels[lineIdx] + 1);
+      else meta.levels[lineIdx] = Math.max(0, meta.levels[lineIdx] - 1);
+      // schedule next review: days = (level+1)
+      const days = meta.levels[lineIdx] + 1;
+      meta.next[lineIdx] = Date.now() + days * 24*60*60*1000;
+      bySubject[loadedSavedQuizSubject] = arr;
+      localStorage.setItem('savedQuizzesBySubject', JSON.stringify(bySubject));
+    }
+
+    function updateFlashcard() {
+      if (currentQuestionIndex >= questions.length) {
+        localStorage.setItem("learntQuestions", JSON.stringify(learntQuestions));
+        localStorage.setItem("notLearntQuestions", JSON.stringify(notLearntQuestions));
+        // Redirect to results page (now named flashcards-results.html)
+        window.location.href = "flashcards-results.html";
+        return;
+      }
+      flipped = false;
+      document.getElementById("questionText").textContent = questions[currentQuestionIndex].question;
+      document.getElementById("answerText").textContent = questions[currentQuestionIndex].answer;
+      document.getElementById("flashcard").style.transform = "rotateY(0deg)";
+      document.getElementById("questionCount").textContent = `Question ${currentQuestionIndex + 1} of ${questions.length}`;
+      document.getElementById("progress").style.width = `${(currentQuestionIndex / questions.length) * 100}%`;
+    }
+
+    function markAsLearnt(isLearnt) {
+      if (isLearnt) {
+        learntQuestions.push(questions[currentQuestionIndex]);
+      } else {
+        notLearntQuestions.push(questions[currentQuestionIndex]);
+      }
+      // record spaced repetition
+      updateCardMastery(isLearnt);
+      currentQuestionIndex++;
+      updateFlashcard();
+    }
+
+    // UI: show save/load controls when admin present
+    function renderAdminControls(){
+      const container = document.createElement('div'); container.style.marginTop='12px';
+      const saveBtn = document.createElement('button'); saveBtn.className='btn'; saveBtn.textContent='Save Current Quiz';
+      saveBtn.onclick = ()=>{
+        const name = prompt('Enter subject/name to save this quiz as (format: subject|name) or just a name to use General:');
+        if(!name) return;
+        let subject = 'General'; let quizName = name;
+        if(name.includes('|')){ const parts = name.split('|'); subject = parts[0].trim(); quizName = parts[1].trim(); }
+        const bySubject = JSON.parse(localStorage.getItem('savedQuizzesBySubject')||'{}');
+        bySubject[subject] = bySubject[subject]||[];
+        bySubject[subject].push({name:quizName,type:'flashcard',content:localStorage.getItem('quizQuestions')||'',createdAt:Date.now(),meta:{levels:[],next:[]}});
+        localStorage.setItem('savedQuizzesBySubject', JSON.stringify(bySubject)); alert('Saved to '+subject);
+      };
+
+      const loadSelect = document.createElement('select'); loadSelect.style.marginLeft='8px'; const optDefault = document.createElement('option'); optDefault.textContent='Load saved...'; optDefault.value=''; loadSelect.appendChild(optDefault);
+      const bySubject = JSON.parse(localStorage.getItem('savedQuizzesBySubject')||'{}');
+      Object.keys(bySubject).forEach(sub=>{
+        bySubject[sub].filter(s=>s.type==='flashcard').forEach(s=>{ const o=document.createElement('option'); o.value=sub+'|'+s.name; o.textContent=sub+' / '+s.name; loadSelect.appendChild(o);});
+      });
+      loadSelect.onchange = ()=>{ if(loadSelect.value){ const parts = loadSelect.value.split('|'); localStorage.setItem('quizSubject', parts[0]); localStorage.setItem('quizToLoad', parts[1]); location.reload(); } };
+      container.appendChild(saveBtn); container.appendChild(loadSelect);
+      document.querySelector('.container').insertBefore(container, document.querySelector('.buttons'));
+    }
+
+    document.addEventListener("keydown", function(event) {
+      if (event.code === "Space" && !event.repeat) {
+        event.preventDefault();
+        flipped = !flipped;
+        document.getElementById("flashcard").style.transform = flipped ? "rotateY(180deg)" : "rotateY(0deg)";
+      }
+    });
+
+    window.onload = () => { loadQuestions(); if(localStorage.getItem('isAdmin')==='1') renderAdminControls(); createDueToggle(); };
+
+    function createDueToggle(){
+      const cb = document.createElement('label');
+      cb.style.display='block'; cb.style.marginTop='10px';
+      cb.innerHTML = `<input type="checkbox" id="dueOnly"> Show due cards only`;
+      document.querySelector('.container').insertBefore(cb, document.querySelector('.progress-bar').parentNode);
+      document.getElementById('dueOnly').addEventListener('change', e=>{
+        onlyDue = e.target.checked;
+        currentQuestionIndex = 0;
+        // re-filter questions based on schedule
+        filterDue();
+        updateFlashcard();
+      });
+    }
+
+    function filterDue(){
+      if(!loadedSavedQuizName) return;
+      const arr = JSON.parse(localStorage.getItem('savedQuizzes')||'[]');
+      const q = arr.find(s=>s.name===loadedSavedQuizName);
+      if(!q || !q.meta) return;
+      const now = Date.now();
+      let original = q.content.split('\n').map(l=>l.trim()).filter(l=>l);
+      if(!onlyDue){ questions = original.map(line=>{
+          const parts=line.split(',').map(p=>p.trim());
+          return{question:parts[0],answer:parts[1]};
+        });
+        return;
+      }
+      const levels = q.meta.levels||[];
+      const nextArr = q.meta.next||[];
+      let dueLines = [];
+      original.forEach((line,i)=>{
+        if((nextArr[i]||0) <= now) dueLines.push(line);
+      });
+      questions = dueLines.map(line=>{
+        const parts=line.split(',').map(p=>p.trim());
+        return{question:parts[0],answer:parts[1]};
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Review</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+        *{box-sizing:border-box;margin:0;padding:0}
+        html,body{height:100%}
+        body{font-family:Inter,system-ui,Roboto,Segoe UI,Arial;background:#0f172a;color:#e0e0e0;padding:20px;min-height:100vh}
+        .container{max-width:860px;margin:0 auto;padding:24px;border-radius:12px;background:#1a2332;border:2px solid #3b82f6;box-shadow:0 20px 40px rgba(0,0,0,0.5)}
+        h1{font-size:22px;margin-bottom:12px;color:#3b82f6;text-shadow:0 1px 2px rgba(0,0,0,0.5)}
+        #scoreDisplay{font-weight:700;color:#e0e0e0;padding:14px;border-radius:10px;background:linear-gradient(135deg,rgba(59,130,246,0.1),rgba(59,130,246,0.2));border:1px solid rgba(59,130,246,0.3);margin-bottom:14px}
+        .question-card{background:rgba(59,130,246,0.04);padding:16px;border-radius:10px;border:1px solid rgba(59,130,246,0.2);margin:14px 0;text-align:left}
+        .question-card p{margin:6px 0;color:#e0e0e0}
+        .question-card strong{color:#3b82f6}
+        .correct-answer{color:#34d399;background:rgba(52,211,153,0.2);padding:10px;border-radius:6px}
+        .wrong-answer{color:#f87171;background:rgba(248,113,113,0.2);padding:10px;border-radius:6px}
+        .btn{padding:12px 18px;border-radius:10px;border:none;background:linear-gradient(135deg,#3b82f6,#2563eb);color:#fff;font-weight:700;margin-right:10px;box-shadow:0 4px 15px rgba(59,130,246,0.3)}
+        .btn:hover{background:linear-gradient(135deg,#2563eb,#3b82f6)}
+        a.btn{display:inline-block;text-decoration:none;text-align:center}
+        </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Quiz Review</h1>
+        <p id="scoreDisplay"></p>
+        <div id="reviewContent"></div>
+        <button class="btn" onclick="retryMistakes()">Retry Mistakes</button>
+        <button class="btn" onclick="redoFullQuiz()">Redo Full Quiz</button>
+        <a href="index.html" class="btn">Return to Home</a>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            let reviewContainer = document.getElementById("reviewContent");
+            let scoreDisplay = document.getElementById("scoreDisplay");
+            let quizResults = JSON.parse(localStorage.getItem("quizResults")) || null;
+
+            if (!quizResults || quizResults.questions.length === 0) {
+                reviewContainer.innerHTML = "<p>No quiz results found. Please take the quiz first.</p>";
+                return;
+            }
+
+            scoreDisplay.textContent = `Your Score: ${quizResults.score} / ${quizResults.questions.length}`;
+
+            quizResults.questions.forEach((q, index) => {
+                let isCorrect = q.userAnswer === q.correctAnswer;
+                let userAnswerText = q.userAnswer !== "N/A" ? q.userAnswer : "No answer selected";
+
+                const questionHTML = `
+                    <div class="question-card">
+                        <p><strong>Q${index + 1}: ${q.question}</strong></p>
+                        <p>A) ${q.options[0]}</p>
+                        <p>B) ${q.options[1]}</p>
+                        <p>C) ${q.options[2]}</p>
+                        <p>D) ${q.options[3]}</p>
+                        <p class="${isCorrect ? "correct-answer" : "wrong-answer"}">Your Answer: ${userAnswerText}</p>
+                        <p class="correct-answer">Correct Answer: ${q.correctAnswer}</p>
+                    </div>
+                `;
+                reviewContainer.innerHTML += questionHTML;
+            });
+        });
+
+        function retryMistakes() {
+            let quizResults = JSON.parse(localStorage.getItem("quizResults")) || null;
+            if (!quizResults) return;
+
+            let wrongQuestions = quizResults.questions.filter(q => q.userAnswer !== q.correctAnswer);
+
+            if (wrongQuestions.length === 0) {
+                alert("No mistakes to retry! You got everything correct.");
+                return;
+            }
+
+            localStorage.setItem("retryQuestions", JSON.stringify(wrongQuestions));
+            window.location.href = "retry.html";
+        }
+
+        function redoFullQuiz() {
+            localStorage.removeItem("quizResults"); 
+            localStorage.removeItem("retryQuestions");
+            localStorage.removeItem("mcqData");
+            window.location.href = "quiz.html"; 
+        }
+    </script>
+
+</body>
+</html>

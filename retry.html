@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retry Mistakes</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+        *{box-sizing:border-box;margin:0;padding:0}
+        html,body{height:100%}
+        body{font-family:Inter,system-ui,Roboto,Segoe UI,Arial;background:linear-gradient(135deg,#0f172a,#1a2332,#0d1525);color:#e0e0e0;padding:20px}
+        .container{max-width:860px;margin:0 auto;padding:20px;border-radius:12px;background:rgba(30,41,59,0.5);border:1px solid rgba(59,130,246,0.2)}
+        h1{font-size:20px;margin-bottom:8px;color:#3b82f6}
+        #instructions{color:#a0aec0;padding:10px;border-radius:8px;background:rgba(59,130,246,0.04);border:1px solid rgba(59,130,246,0.2);margin-bottom:12px}
+        .question-card{background:rgba(59,130,246,0.02);padding:14px;border-radius:8px;border:1px solid rgba(59,130,246,0.1);margin:12px 0}
+        label{display:block;padding:10px;border-radius:8px;border:1px solid rgba(59,130,246,0.1);margin:8px 0;background:rgba(59,130,246,0.05);color:#e0e0e0}
+        label input[type="radio"]{margin-right:10px}
+        .btn{padding:10px 14px;border-radius:8px;border:none;background:#3b82f6;color:#fff;font-weight:600}
+        .btn:hover{background:#2563eb}
+        #retryScore{font-weight:600;color:#e0e0e0;padding:10px;border-radius:8px;background:rgba(59,130,246,0.04);border:1px solid rgba(59,130,246,0.2);margin-top:12px}
+        a.btn{display:inline-block;text-decoration:none}
+        </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Retry Mistakes</h1>
+        <p id="instructions">Select the correct answers. You will keep retrying only your mistakes.</p>
+        <div id="retryContent"></div>
+        <button class="btn" onclick="submitRetry()">Submit Retry</button>
+        <p id="retryScore"></p>
+        <button id="redoQuiz" class="btn" onclick="redoFullQuiz()">Redo Full Quiz</button>
+        <a href="index.html" class="btn">Return to Home</a>
+    </div>
+
+    <script>
+        let retryQuestions = JSON.parse(localStorage.getItem("retryQuestions")) || [];
+
+        function loadRetryQuestions() {
+            const retryContainer = document.getElementById("retryContent");
+            retryContainer.innerHTML = "";
+
+            if (retryQuestions.length === 0) {
+                document.getElementById("instructions").textContent = "Congratulations! You've answered all questions correctly.";
+                document.getElementById("retryScore").textContent = "";
+                document.getElementById("redoQuiz").style.display = "inline-block"; // Show redo quiz button
+                return;
+            }
+
+            retryQuestions.forEach((item, index) => {
+                let questionHTML = `
+                    <div class="question-card">
+                        <p><strong>Q${index + 1}: ${item.question}</strong></p>
+                        <label><input type="radio" name="retry${index}" value="A"> A) ${item.options[0]}</label>
+                        <label><input type="radio" name="retry${index}" value="B"> B) ${item.options[1]}</label>
+                        <label><input type="radio" name="retry${index}" value="C"> C) ${item.options[2]}</label>
+                        <label><input type="radio" name="retry${index}" value="D"> D) ${item.options[3]}</label>
+                    </div>
+                `;
+                retryContainer.innerHTML += questionHTML;
+            });
+        }
+
+        function submitRetry() {
+            let newRetryQuestions = [];
+            let score = 0;
+
+            retryQuestions.forEach((item, index) => {
+                let selectedOption = document.querySelector(`input[name="retry${index}"]:checked`);
+                if (selectedOption && selectedOption.value === item.correctAnswer) {
+                    score++;
+                } else {
+                    newRetryQuestions.push(item); // Add wrong answers back for retry
+                }
+            });
+
+            retryQuestions = newRetryQuestions;
+            localStorage.setItem("retryQuestions", JSON.stringify(retryQuestions));
+
+            if (retryQuestions.length === 0) {
+                document.getElementById("instructions").textContent = "Congratulations! You've answered all questions correctly.";
+                document.getElementById("redoQuiz").style.display = "inline-block"; // Show redo quiz button
+            }
+
+            document.getElementById("retryScore").textContent = `Your Retry Score: ${score} / ${score + retryQuestions.length}`;
+
+            // Reload only the wrong questions for another attempt
+            loadRetryQuestions();
+        }
+
+        function redoFullQuiz() {
+            localStorage.removeItem("retryQuestions"); // Clear retry data
+            localStorage.removeItem("mcqData"); // Clear quiz data
+            window.location.href = "quiz.html"; // Redirect to full quiz
+        }
+
+        document.addEventListener("DOMContentLoaded", loadRetryQuestions);
+    </script>
+
+</body>
+</html>

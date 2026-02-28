@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCQ Quiz</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1a2332 50%, #0d1525 100%);
+            color: #e0e0e0;
+            text-align: center;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 0 auto;
+            background: rgba(30, 41, 59, 0.5);
+            padding: 36px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .question-card {
+            background: rgba(59, 130, 246, 0.04);
+            padding: 18px;
+            border-radius: 10px;
+            margin: 16px 0;
+            border: 1px solid rgba(59, 130, 246, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .question-card:hover {
+            border-color: rgba(59, 130, 246, 0.2);
+        }
+
+        .question-card p {
+            margin: 8px 0;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .question-card strong {
+            color: #3b82f6;
+            font-weight: 600;
+        }
+
+        .options {
+            margin-top: 15px;
+        }
+
+        .options label {
+            display: block;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 12px 14px;
+            margin: 8px 0;
+            border: 1.5px solid rgba(59, 130, 246, 0.15);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        .options label:hover {
+            background: rgba(59, 130, 246, 0.08);
+            border-color: rgba(59, 130, 246, 0.4);
+        }
+
+        .options input[type="radio"] {
+            margin-right: 10px;
+            cursor: pointer;
+            accent-color: #3b82f6;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            margin-top: 24px;
+            background: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .btn:hover {
+            background: #2563eb;
+        }
+
+        #result {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-top: 25px;
+            color: #4CAF50;
+            padding: 15px;
+            background: rgba(76, 175, 80, 0.1);
+            border: 1.5px solid rgba(76, 175, 80, 0.3);
+            border-radius: 10px;
+        }
+        </style>
+        <style>
+            :root{--accent:#3b82f6;--accent-2:#2563eb;--accent-rgba:rgba(59,130,246,0.12)}
+            h1{background:linear-gradient(135deg,var(--accent) 0%,var(--accent-2) 100%) !important;-webkit-background-clip:text !important;-webkit-text-fill-color:transparent !important}
+            .question-card{border-color:rgba(59,130,246,0.12) !important;background:rgba(59,130,246,0.02) !important}
+            .options label{border-color:rgba(59,130,246,0.08) !important}
+            .btn{background:linear-gradient(135deg,var(--accent) 0%,var(--accent-2) 100%) !important;color:#0f172a !important;box-shadow:0 10px 25px var(--accent-rgba) !important}
+            #result{background:rgba(76,175,80,0.08) !important}
+        </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>MCQ Quiz</h1>
+        <div id="quizContainer"></div>
+        <button class="btn" onclick="submitQuiz()">Submit Quiz</button>
+        <p id="result"></p>
+    </div>
+
+    <script>
+        let loadedSavedQuizName = localStorage.getItem('quizToLoad') || null;
+    let loadedSavedQuizSubject = localStorage.getItem('quizSubject') || null;
+    let questions = JSON.parse(localStorage.getItem("mcqData")) || [];
+
+        function loadQuiz() {
+            let quizContainer = document.getElementById("quizContainer");
+            quizContainer.innerHTML = "";
+
+            if (questions.length === 0) {
+                // try loading a saved quiz from subject storage
+                if(loadedSavedQuizName && loadedSavedQuizSubject){
+                    const bySubject = JSON.parse(localStorage.getItem('savedQuizzesBySubject')||'{}');
+                    const q = (bySubject[loadedSavedQuizSubject]||[]).find(s=>s.name===loadedSavedQuizName);
+                    if(q){
+                        const t = (q.type||'').toString().trim().toLowerCase();
+                        if(t === 'mcq' || t === 'multiple choice' || t === 'multiplechoice'){
+                            try {
+                                // saved content may already be JSON (from direct start)
+                                questions = JSON.parse(q.content);
+                            } catch(e) {
+                                // fallback: parse pipe‑separated lines
+                                const lines = (q.content||'').split("\n").filter(l=>l.trim()!="");
+                                questions = lines.map(line=>{
+                                    const parts = line.split("|");
+                                    return {question: parts[0]||"", options: [parts[1],parts[2],parts[3],parts[4]].map(o=>o||""), correctAnswer: (parts[5]||"").trim()};
+                                }).filter(obj=>obj.question);
+                            }
+                            localStorage.removeItem('quizToLoad');
+                            localStorage.removeItem('quizSubject');
+                        }
+                    }
+                }
+            }
+            if (questions.length === 0) {
+                quizContainer.innerHTML = "<p>No questions available. Please go back and enter MCQs.</p>";
+                return;
+            }
+
+            questions.forEach((q, index) => {
+                let questionHTML = `<div class="question-card">
+                                        <p><strong>Q${index + 1}: ${q.question}</strong></p>
+                                        <div class="options">`;
+
+                q.options.forEach((option, i) => {
+                    let optionValue = String.fromCharCode(65 + i); // Convert index to A, B, C, D
+                    questionHTML += `
+                        <label>
+                            <input type="radio" name="q${index}" value="${optionValue}"> ${optionValue}) ${option}
+                        </label>`;
+                });
+
+                questionHTML += `</div></div>`;
+                quizContainer.innerHTML += questionHTML;
+            });
+        }
+
+        function submitQuiz() {
+            let score = 0;
+            let quizResults = { questions: [], score: 0 };
+
+            questions.forEach((q, index) => {
+                let selectedOption = document.querySelector(`input[name="q${index}"]:checked`);
+                let userAnswer = selectedOption ? selectedOption.value : "N/A";
+
+                console.log(`Q${index + 1}: User Answer - ${userAnswer}, Correct Answer - ${q.correctAnswer}`);
+
+                if (userAnswer === q.correctAnswer.trim()) {
+                    score++;
+                }
+
+                quizResults.questions.push({
+                    question: q.question,
+                    options: q.options,
+                    correctAnswer: q.correctAnswer.trim(),
+                    userAnswer: userAnswer
+                });
+            });
+
+            quizResults.score = score;  // ✅ Score is now stored correctly
+            localStorage.setItem("quizResults", JSON.stringify(quizResults));
+
+            document.getElementById("result").textContent = `You scored ${score} out of ${questions.length}`;
+            setTimeout(() => {
+                window.location.href = "review.html"; // Redirect to review page
+            }, 2000);
+        }
+
+        loadQuiz();
+    </script>
+
+</body>
+</html>

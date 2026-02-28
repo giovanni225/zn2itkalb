@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flashcards - Review Incorrect Answers</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{font-family:Inter,system-ui,Roboto,Segoe UI,Arial;background:linear-gradient(135deg,#0f172a,#1a2332,#0d1525);color:#e0e0e0;display:flex;align-items:center;justify-content:center;padding:24px}
+    .container{max-width:600px;width:100%;background:rgba(30,41,59,0.5);padding:20px;border-radius:12px;border:1px solid rgba(59,130,246,0.2)}
+    h2{font-size:18px;margin-bottom:12px;color:#3b82f6}
+    .progress-bar{width:100%;height:6px;background:rgba(59,130,246,0.1);border-radius:3px;overflow:hidden;margin-bottom:12px}
+    .progress{height:100%;width:0;background:linear-gradient(90deg,#3b82f6,#2563eb);border-radius:3px;transition:width 0.3s}
+    #progressText{color:#a0aec0;font-size:13px;margin-bottom:12px}
+    .flashcard-container{display:flex;justify-content:center;align-items:center;perspective:1000px;margin:12px 0}
+    .flashcard{width:320px;height:220px;background:rgba(59,130,246,0.02);border:1px solid rgba(59,130,246,0.1);border-radius:12px;position:relative;transform-style:preserve-3d;transition:transform 0.45s}
+    .flashcard-front{background:rgba(59,130,246,0.04);color:#e0e0e0;border-radius:12px;padding:16px}
+    .flashcard-back{background:linear-gradient(135deg,#3b82f6,#2563eb);color:#0f172a;transform:rotateY(180deg);display:flex;align-items:center;justify-content:center;border-radius:12px}
+    .buttons{display:flex;justify-content:center;margin-top:16px}
+    .btn{padding:10px 18px;border-radius:8px;border:none;background:#3b82f6;color:#fff;font-weight:600}
+    .btn:hover{background:#2563eb}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Review Incorrect Answers</h2>
+    <div class="progress-bar"><div class="progress" id="progress"></div></div>
+    <p id="progressText">Question 1 of X</p>
+    <div class="flashcard-container">
+      <div class="flashcard" id="flashcard">
+        <div class="flashcard-front" id="questionText">Loading...</div>
+        <div class="flashcard-back" id="answerText">Answer</div>
+      </div>
+    </div>
+    <div class="buttons">
+      <button class="btn btn-next" onclick="nextFlashcard()">Next</button>
+    </div>
+  </div>
+  
+  <script>
+    let notLearntQuestions = JSON.parse(localStorage.getItem("notLearntQuestions")) || [];
+    let currentReviewIndex = 0;
+    let flipped = false;
+
+    function updateFlashcard() {
+      if (currentReviewIndex >= notLearntQuestions.length) {
+        alert("End of review. Returning to results page.");
+        window.location.href = "flashcards-results.html";
+        return;
+      }
+      flipped = false;
+      document.getElementById("questionText").textContent = notLearntQuestions[currentReviewIndex].question;
+      document.getElementById("answerText").textContent = notLearntQuestions[currentReviewIndex].answer;
+      document.getElementById("flashcard").style.transform = "rotateY(0deg)";
+      updateProgress();
+    }
+
+    function nextFlashcard() {
+      currentReviewIndex++;
+      updateFlashcard();
+    }
+
+    function updateProgress() {
+      const total = notLearntQuestions.length;
+      const progress = ((currentReviewIndex) / total) * 100;
+      document.getElementById("progress").style.width = progress + "%";
+      document.getElementById("progressText").textContent = `Question ${currentReviewIndex + 1} of ${total}`;
+    }
+
+    document.addEventListener("keydown", function(event) {
+      if (event.code === "Space" && !event.repeat) {
+        event.preventDefault();
+        flipped = !flipped;
+        document.getElementById("flashcard").style.transform = flipped ? "rotateY(180deg)" : "rotateY(0deg)";
+      }
+    });
+
+    window.onload = updateFlashcard;
+  </script>
+</body>
+</html>
